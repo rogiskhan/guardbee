@@ -75,4 +75,4 @@ Also:
 - Give each app its own `audience` (`gb.configure(audience="billing")`). The default is `"app"`, so two services that share a secret would accept each other's tokens. Budgets are counted per audience, so apps can share one store.
 - Call `gb.configure()` once at startup. `gb.check()` callers must pass every parameter.
 
-Design rationale and review history: [docs/2026-12-18-guardbee-design.md](docs/2026-12-18-guardbee-design.md).
+Design rationale: [docs/2026-12-18-guardbee-design.md](docs/2026-12-18-guardbee-design.md).
