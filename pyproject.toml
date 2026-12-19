@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guardbee"
+version = "0.1.0"
+description = "Blocks prompt-injected tool calls with signed capabilities and a deterministic gate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+keywords = ["llm", "prompt-injection", "ai-security", "guardrails", "tool-calling", "chatbot", "agents", "capabilities"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/rogiskhan/guardbee"
+Issues = "https://github.com/rogiskhan/guardbee/issues"
+"Threat model" = "https://github.com/rogiskhan/guardbee/blob/main/THREAT_MODEL.md"
+
+[project.optional-dependencies]
+redis = ["redis>=5"]
+dev = ["pytest>=8", "redis>=5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guardbee"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

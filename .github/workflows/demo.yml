@@ -1,0 +1,23 @@
+name: demo-gif
+on:
+  workflow_dispatch:
+  push:
+    paths: [demo.tape, "examples/alveare_mobile/**"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . && sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-color-emoji
+      - uses: charmbracelet/vhs-action@v2
+        with:
+          path: demo.tape
+      - uses: actions/upload-artifact@v4  # download it and commit assets/demo.gif
+        with:
+          name: demo-gif
+          path: assets/demo.gif
