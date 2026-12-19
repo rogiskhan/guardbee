@@ -15,7 +15,7 @@
 </p>
 
 > [!WARNING]
-> **Pre-alpha: the v1 code is written, but it hasn't had an outside security review and there is no release yet.** Expect API changes. guardbee isn't on PyPI: install it from a clone (see the quickstart). `pip install guardbee` will work after the first release. Design: [design doc](docs/2026-12-18-guardbee-design.md).
+> **Pre-alpha: guardbee hasn't had an outside security review yet.** Expect API changes before 1.0. Design: [design doc](docs/2026-12-18-guardbee-design.md).
 
 ---
 
@@ -68,10 +68,8 @@ Anything unexpected (bad token, missing key, store down, unknown argument) → *
 ## Quickstart
 
 ```bash
-git clone https://github.com/rogiskhan/guardbee && cd guardbee
-pip install -e .            # Redis store too: pip install -e ".[redis]"
+pip install guardbee        # Redis store too: pip install "guardbee[redis]"
 export GUARDBEE_SECRET="$(python -c 'import secrets; print(secrets.token_hex(32))')"   # at least 32 bytes
-python examples/alveare_mobile/run.py
 ```
 
 Windows PowerShell: `$env:GUARDBEE_SECRET = python -c "import secrets; print(secrets.token_hex(32))"`
@@ -129,7 +127,7 @@ def swap_sim(msisdn: str, new_iccid: str): ...
 def refund(customer_id: str, amount_cents: int, idempotency_key: str = ""): ...
 ```
 
-After the first release: `pip install guardbee`. Call `gb.configure(...)` once at startup if you need a keyring, store, audience or audit hook; otherwise the defaults apply (`GUARDBEE_SECRET`, in-memory store).
+Call `gb.configure(...)` once at startup if you need a keyring, store, audience or audit hook; otherwise the defaults apply (`GUARDBEE_SECRET`, in-memory store).
 
 ## Try the demo: no GPU, no API key
 
@@ -139,6 +137,7 @@ After the first release: `pip install guardbee`. Call `gb.configure(...)` once a
 **Alveare Mobile** (*alveare* is Italian for "hive") is a fictional telco chatbot. It replays a recorded jailbreak against the same tools, with and without guardbee:
 
 ```bash
+git clone https://github.com/rogiskhan/guardbee && cd guardbee && pip install -e .
 python examples/alveare_mobile/run.py --unguarded   # the attack works
 python examples/alveare_mobile/run.py               # the same attack, blocked
 ```
@@ -164,7 +163,7 @@ This is safe because the challenge is MAC-authenticated and bound to `call_args`
 ## Backends and multiple instances
 
 - **Backends:** a capability can travel with the request. Backends run `cap = gb.verify(token, session_id=...)` then `args = gb.check(cap, rule, args)` (the rule of a guarded tool is `tool.rule`), the same `decide()` with the same rule. Pass **every** parameter of the operation and execute exactly the dict `check()` returns. Pass the same store the gate uses (or omit `store=` to use the configured one).
-- **Many instances:** `pip install -e ".[redis]"` (from a clone; `guardbee[redis]` after the first release) gives you a shared store with atomic budget charging and single-use ids:
+- **Many instances:** `pip install "guardbee[redis]"` gives you a shared store with atomic budget charging and single-use ids:
 
   ```python
   import redis
