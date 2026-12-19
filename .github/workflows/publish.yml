@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
+      contents: read  # job permissions replace the workflow's; checkout of a private repo needs this
       id-token: write  # PyPI trusted publishing: no API token is stored anywhere
     steps:
       - uses: actions/checkout@v4
