@@ -17,7 +17,8 @@ jobs:
       - uses: charmbracelet/vhs-action@49a6123f445f6678ccd64b996188219acd36468a # v2.1.2
         with:
           path: demo.tape
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2; download it and commit assets/demo.gif
+      # download the artifact and commit it as assets/demo.gif
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: demo-gif
           path: assets/demo.gif
