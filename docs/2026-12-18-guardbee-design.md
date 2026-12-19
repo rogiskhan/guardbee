@@ -13,7 +13,7 @@ Detection (classifiers, guard models) is probabilistic and gets bypassed. guardb
 
 > **A prompt injection can never exceed the user's own authority.**
 
-The tagline holds **only under the integrator duties in §6.9** (capabilities come only from the auth layer; every path to a tool goes through the gate; correct session plumbing; budgets in a store shared by every enforcing process). README and THREAT_MODEL.md state these conditions next to the tagline. *(Added after the Codex review: the unconditional claim was an overclaim.)*
+The tagline holds **only under the integrator duties in §6.9** (capabilities come only from the auth layer; every path to a tool goes through the gate; correct session plumbing; budgets in a store shared by every enforcing process). README and THREAT_MODEL.md state these conditions next to the tagline. *(Added after a design review: the unconditional claim was an overclaim.)*
 
 Ambition: become the default open-source library for this ("pip install, add a decorator, the attack gets blocked"), aiming at mass developer adoption.
 
