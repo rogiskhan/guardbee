@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a change or addition.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like guardbee to do?
+      description: Remember the ground rules in CONTRIBUTING.md, for example no LLM or classifier in the decision path.
+    validations:
+      required: true

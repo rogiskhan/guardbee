@@ -8,6 +8,9 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/guardbee/"><img alt="PyPI" src="https://img.shields.io/pypi/v/guardbee?color=F5A623"></a>
+  <a href="https://github.com/rogiskhan/guardbee/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rogiskhan/guardbee/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/rogiskhan/guardbee"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/rogiskhan/guardbee/badge"></a>
   <img alt="status: pre-alpha" src="https://img.shields.io/badge/status-pre--alpha-F5A623">
   <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1B1B1F">
   <img alt="dependencies: zero" src="https://img.shields.io/badge/core%20dependencies-0-30A46C">
