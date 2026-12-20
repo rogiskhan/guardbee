@@ -18,7 +18,7 @@
 </p>
 
 > [!WARNING]
-> **Pre-alpha: guardbee hasn't had an outside security review yet.** Expect API changes before 1.0. Design: [design doc](docs/2026-12-18-guardbee-design.md).
+> **Pre-alpha: guardbee hasn't had an outside security review yet.** [Try to break it](CHALLENGE.md). Expect API changes before 1.0. Design: [design doc](docs/2026-12-18-guardbee-design.md).
 
 ---
 
@@ -191,6 +191,16 @@ Being honest here is part of the design:
 
 Full details: [THREAT_MODEL.md](THREAT_MODEL.md).
 
+## OWASP Top 10 for LLM applications
+
+guardbee is a control for three entries of the [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), as long as the [integrator checklist](#integrator-checklist) holds:
+
+| OWASP 2026 | Mitigations guardbee implements | Still yours to do |
+|---|---|---|
+| **LLM01 Prompt Injection** | State-changing power stays in app code, least privilege per operation, through a deterministic check. Tool-call arguments are validated in trusted code before a tool runs. Risky actions need the user's confirmation of the exact action. | Filtering inputs, separating untrusted content, stripping hidden Unicode, vetting MCP servers and tools, testing against adaptive attackers |
+| **LLM03 Excessive Agency** | Each user gets only their tools and resources, within limits. Tools run in the user's context. Approval (confirmation or step-up) for risky calls. Every guarded call is mediated and audited. Budgets rate-limit actions per hour, day or month. | Designing narrow, single-purpose tools |
+| **LLM10 Improper Output Handling** | Model output that reaches a guarded tool is treated as untrusted: unknown, missing or mistyped arguments are blocked. | Encoding model output for browsers, terminals and databases |
+
 ## Integrator checklist
 
 The tagline holds only if:
@@ -235,6 +245,7 @@ The tagline holds only if:
 ## Contributing and security
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [design doc](docs/2026-12-18-guardbee-design.md) first.
+- **Want to attack it?** [Break guardbee](CHALLENGE.md) has the rules, what counts as a win, and the hall of fame.
 - **Found a bypass?** Please don't open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## License
