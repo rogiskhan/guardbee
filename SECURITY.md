@@ -6,7 +6,7 @@ guardbee is a security library, so a bypass is the most valuable bug you can fin
 
 **Please do not open a public issue, pull request or discussion for security problems.**
 
-Report privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability** (GitHub private vulnerability reporting; maintainers: it must be enabled in the repository settings when the repo goes public). Include:
+Report privately through GitHub: [open a private vulnerability report](https://github.com/rogiskhan/guardbee/security/advisories/new), or open the repository's **Security** tab and choose **Report a vulnerability**. Include:
 
 - what you did (code, tokens or tool calls; a failing test in the style of `tests/attacks/` is ideal);
 - what you expected guardbee to do, according to [THREAT_MODEL.md](THREAT_MODEL.md);
