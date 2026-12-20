@@ -30,7 +30,7 @@ Issues = "https://github.com/rogiskhan/guardbee/issues"
 
 [project.optional-dependencies]
 redis = ["redis>=5"]
-dev = ["pytest>=8", "redis>=5"]
+dev = ["pytest>=8", "redis>=5", "hypothesis>=6"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/guardbee"]
