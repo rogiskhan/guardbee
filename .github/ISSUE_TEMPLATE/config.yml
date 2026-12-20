@@ -1,0 +1,4 @@
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/rogiskhan/guardbee/security/advisories/new
+    about: Please report vulnerabilities and gate bypasses privately, not in a public issue.
